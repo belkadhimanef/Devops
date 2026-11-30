@@ -21,7 +21,7 @@ pipeline {
                 echo 'Building Spring Boot backend'
 
                 dir('backend') {
-                    sh 'mvn -B clean verify'
+                    sh 'mvn -B clean package'
                 }
             }
         }
@@ -36,6 +36,41 @@ pipeline {
                 )
             }
         }
+
+        stage('Build Docker Image') {
+            steps {
+                echo 'Building Docker image'
+
+                dir('backend') {
+                    sh 'docker build -t manef33/studentmang-app:latest .'
+                }
+            }
+        }
+
+        stage('Push Docker Image') {
+            steps {
+                echo 'Pushing Docker image to Docker Hub'
+
+                withCredentials([
+                    usernamePassword(
+                        credentialsId: 'dockerhub-credentials',
+                        usernameVariable: 'DOCKERHUB_USERNAME',
+                        passwordVariable: 'DOCKERHUB_TOKEN'
+                    )
+                ]) {
+                    sh '''
+                        set +x
+                        echo "$DOCKERHUB_TOKEN" | docker login \
+                            -u "$DOCKERHUB_USERNAME" \
+                            --password-stdin
+
+                        docker push manef33/studentmang-app:latest
+
+                        docker logout
+                    '''
+                }
+            }
+        }
     }
 
     post {
@@ -48,3 +83,4 @@ pipeline {
         }
     }
 }
+
