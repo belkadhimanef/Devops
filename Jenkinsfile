@@ -21,7 +21,7 @@ pipeline {
                 echo 'Building Spring Boot backend'
 
                 dir('backend') {
-                    sh 'mvn -B clean package'
+                    sh 'mvn -B clean verify'
                 }
             }
         }
