@@ -32,7 +32,7 @@ pipeline {
 
                 withSonarQubeEnv('SonarQube') {
                     dir('backend') {
-                        sh 'mvn -B org.sonarsource.scanner.maven:sonar-maven-plugin:5.3.0.6276:sonar -Dsonar.projectKey=studentmang'
+                        sh 'mvn -B org.sonarsource.scanner.maven:sonar-maven-plugin:5.3.0.6276:sonar -Dsonar.projectKey=Student-Management'
                     }
                 }
             }
