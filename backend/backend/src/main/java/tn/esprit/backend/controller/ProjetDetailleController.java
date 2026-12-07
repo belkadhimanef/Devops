@@ -2,6 +2,7 @@ package tn.esprit.backend.controller;
 
 import lombok.AllArgsConstructor;
 import org.springframework.web.bind.annotation.*;
+import tn.esprit.backend.dto.ProjetDetailleRequest;
 import tn.esprit.backend.entity.ProjetDetaille;
 import tn.esprit.backend.service.IProjetDetailleService;
 
@@ -16,12 +17,22 @@ public class ProjetDetailleController {
     IProjetDetailleService projetDetailleService;
 
     @PostMapping("/add")
-    public ProjetDetaille addProjetDetaille(@RequestBody ProjetDetaille projetDetaille) {
+    public ProjetDetaille addProjetDetaille(@RequestBody ProjetDetailleRequest request) {
+        ProjetDetaille projetDetaille = new ProjetDetaille();
+        projetDetaille.setDescription(request.getDescription());
+        projetDetaille.setTechnologie(request.getTechnologie());
+        projetDetaille.setCoutProvisoire(request.getCoutProvisoire());
+        projetDetaille.setDateDebut(request.getDateDebut());
         return projetDetailleService.addProjetDetaille(projetDetaille);
     }
 
-    @PutMapping("/update")
-    public ProjetDetaille updateProjetDetaille(@RequestBody ProjetDetaille projetDetaille) {
+    @PutMapping("/update/{id}")
+    public ProjetDetaille updateProjetDetaille(@PathVariable Long id, @RequestBody ProjetDetailleRequest request) {
+        ProjetDetaille projetDetaille = projetDetailleService.getProjetDetailleById(id);
+        projetDetaille.setDescription(request.getDescription());
+        projetDetaille.setTechnologie(request.getTechnologie());
+        projetDetaille.setCoutProvisoire(request.getCoutProvisoire());
+        projetDetaille.setDateDebut(request.getDateDebut());
         return projetDetailleService.updateProjetDetaille(projetDetaille);
     }
 

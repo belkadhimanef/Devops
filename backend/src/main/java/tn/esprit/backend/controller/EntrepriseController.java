@@ -2,6 +2,7 @@ package tn.esprit.backend.controller;
 
 import lombok.AllArgsConstructor;
 import org.springframework.web.bind.annotation.*;
+import tn.esprit.backend.dto.EntrepriseRequest;
 import tn.esprit.backend.entity.Entreprise;
 import tn.esprit.backend.service.IEntrepriseService;
 
@@ -16,12 +17,18 @@ public class EntrepriseController {
     IEntrepriseService entrepriseService;
 
     @PostMapping("/add")
-    public Entreprise addEntreprise(@RequestBody Entreprise entreprise) {
+    public Entreprise addEntreprise(@RequestBody EntrepriseRequest request) {
+        Entreprise entreprise = new Entreprise();
+        entreprise.setNom(request.getNom());
+        entreprise.setAdresse(request.getAdresse());
         return entrepriseService.addEntreprise(entreprise);
     }
 
-    @PutMapping("/update")
-    public Entreprise updateEntreprise(@RequestBody Entreprise entreprise) {
+    @PutMapping("/update/{id}")
+    public Entreprise updateEntreprise(@PathVariable Long id, @RequestBody EntrepriseRequest request) {
+        Entreprise entreprise = entrepriseService.getEntrepriseById(id);
+        entreprise.setNom(request.getNom());
+        entreprise.setAdresse(request.getAdresse());
         return entrepriseService.updateEntreprise(entreprise);
     }
 
