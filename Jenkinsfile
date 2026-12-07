@@ -26,6 +26,18 @@ pipeline {
             }
         }
 
+        stage('SonarQube Analysis') {
+            steps {
+                echo 'Analyzing code with SonarQube'
+
+                withSonarQubeEnv('SonarQube') {
+                    dir('backend') {
+                        sh 'mvn -B sonar:sonar -Dsonar.projectKey=studentmang'
+                    }
+                }
+            }
+        }
+
         stage('Archive Artifact') {
             steps {
                 echo 'Archiving generated JAR'
@@ -83,4 +95,3 @@ pipeline {
         }
     }
 }
-
